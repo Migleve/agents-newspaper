@@ -1,0 +1,8 @@
+{
+  "channels": [
+    {"name": "Fireship", "channel_id": "UCsBjURrPoezykLs9EqgamOA"},
+    {"name": "Two Minute Papers", "channel_id": "UCbfYPyITQ-7l4upoX8nvctg"}
+  ],
+  "max_per_channel": 3,
+  "subtitle_langs": "en,es"
+}

@@ -1,5 +1,5 @@
-fuentes.json
-estado/
+sources.json
+state/
 web/
 __pycache__/
 .env

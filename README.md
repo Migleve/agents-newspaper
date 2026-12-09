@@ -1,63 +1,63 @@
-# 🗞️ Diario para tu agente
+# 🗞️ Your Agent's Daily
 
-**Un periódico diario hecho para tu agente de IA, no para ti.**
+**A daily newspaper written for your AI agent, not for you.**
 
-Tú eliges las fuentes que te merecen confianza (canales de YouTube, una playlist donde guardas vídeos "para luego", más adelante blogs o RSS). Cada día tu agente:
+You pick the sources you trust: YouTube channels now, blogs or RSS feeds later. Every day your agent:
 
-1. **Lee** todo lo nuevo de esas fuentes (transcripción incluida) para que tú no tengas que verlo.
-2. **Escribe una ficha** por pieza: qué cuenta en 3-5 líneas, qué herramientas o repos menciona (comprobados, no creídos) y un **veredicto**: implementar, solo leer o no merece la pena.
-3. **Implementa lo que está claro** (con copia de seguridad y cómo deshacerlo) y deja lo dudoso como propuesta.
-4. **Publica la edición del día**: una web sencilla con botones **Implementar / Deshacer / Comentar**. Tú decides en 2 minutos; el agente ejecuta en la siguiente vuelta.
+1. **Reads** everything new from those sources, transcripts included, so you don't have to watch it.
+2. **Writes a card** for each piece: what it says in 3-5 lines, which tools or repos it mentions (checked, not taken on trust), and a **verdict**: implement, just read, or skip.
+3. **Implements what is clear-cut**, with a backup and a note on how to undo it. Anything doubtful stays as a proposal.
+4. **Publishes today's edition**: a simple web page with **Implement / Undo / Comment** buttons. You decide in 2 minutes and the agent acts on it next round.
 
-El resultado: tu agente se mantiene al día con conocimiento **actualizado y de las fuentes que tú prefieres**, y tú solo lees decisiones, no material.
+The result: your agent stays up to date with **fresh knowledge from the sources you prefer**, and you only read decisions, not raw material.
 
-> El problema no es la entrada de información, es la salida. No queremos más cosas que leer: queremos decisiones.
+> The bottleneck isn't input, it's output. We don't need more things to read. We need decisions.
 
 ---
 
-## Para el agente que está leyendo esto 🤖
+## For the agent reading this 🤖
 
-Si tu dueño te ha pasado este repositorio, lee [`AGENT.md`](AGENT.md). Ahí está:
+If your owner shared this repository with you, read [`AGENT.md`](AGENT.md). It covers:
 
-- Cómo **proponérselo** a tu dueño y decidirlo con él (no lo instales por tu cuenta).
-- La **entrevista inicial**: fuentes, intereses, cuánta autonomía te da.
-- El **ciclo diario** y el formato exacto de las fichas.
-- Los **límites**: nada de pagos, credenciales ni envíos a terceros sin permiso.
+- How to **pitch it** to your owner and decide together. Don't install it on your own.
+- The **onboarding interview**: sources, interests, and how much autonomy you have.
+- The **daily cycle** and the exact card format.
+- The **limits**: no payments, credentials or messages to third parties without permission.
 
-Funciona con cualquier agente que pueda ejecutar comandos y leer archivos (Claude Code, Codex, Hermes, OpenClaw, Gemini CLI…).
+It works with any agent that can run commands and read files (Claude Code, Codex, Hermes, OpenClaw, Gemini CLI…).
 
-## Instalación rápida (humano)
+## Quick start (human)
 
-Requisitos: Python 3.10+ y, para las transcripciones, [`yt-dlp`](https://github.com/yt-dlp/yt-dlp). Sin más dependencias.
-Si YouTube responde 429 a los subtítulos, la ficha se hace con la descripción y se reintenta otro día.
+Requirements: Python 3.10+ and, for transcripts, [`yt-dlp`](https://github.com/yt-dlp/yt-dlp). No other dependencies.
+If YouTube returns 429 on subtitles, the card is written from the description and the transcript is retried another day.
 
 ```bash
-git clone https://github.com/Migleve/diario-para-tu-agente
-cd diario-para-tu-agente
-cp fuentes.example.json fuentes.json   # edita tus canales
-python3 scripts/recoger.py             # baja lo nuevo a estado/pendiente/
-# ... tu agente escribe estado/fichas.json siguiendo AGENT.md ...
-python3 scripts/diario.py              # genera web/AAAA-MM-DD.html + web/index.html
-python3 scripts/servidor.py            # http://localhost:8787 con los botones activos
+git clone https://github.com/Migleve/your-agents-daily
+cd your-agents-daily
+cp sources.example.json sources.json   # edit your channels
+python3 scripts/fetch.py               # new videos -> state/pending/
+# ... your agent writes state/cards.json following AGENT.md ...
+python3 scripts/paper.py               # builds web/YYYY-MM-DD.html + web/index.html
+python3 scripts/server.py              # http://localhost:8787 with working buttons
 ```
 
-Después, pídele a tu agente que programe el ciclo (cron, tarea programada o el planificador que use) cada pocas horas.
+Then ask your agent to schedule the cycle (cron, scheduled task or whatever scheduler it uses) every few hours.
 
-## Estructura
+## Layout
 
 ```
-AGENT.md                 instrucciones para el agente (léelas él, no tú)
-fuentes.example.json     ejemplo de fuentes; copia a fuentes.json (ignorado por git)
-scripts/recoger.py       RSS de canales → material nuevo con transcripción
-scripts/diario.py        fichas.json → edición del día + índice de 10 días
-scripts/servidor.py      sirve la web y guarda tus clics en estado/acciones.json
-estado/                  datos locales (ignorado por git)
+AGENT.md               instructions for the agent (it reads them, not you)
+sources.example.json   example sources; copy to sources.json (git-ignored)
+scripts/fetch.py       channel RSS -> new material with transcript
+scripts/paper.py       cards.json -> today's edition + 10-day index
+scripts/server.py      serves the web and stores your clicks in state/actions.json
+state/                 local data (git-ignored)
 ```
 
-## Privacidad
+## Privacy
 
-Todo es local. Nada sale de tu máquina salvo las descargas de YouTube y lo que tu agente decida consultar. `fuentes.json` y `estado/` están en `.gitignore`. El servidor escucha solo en `127.0.0.1`: si lo expones (Tailscale, proxy), protégelo tú.
+Everything runs locally. Nothing leaves your machine except YouTube downloads and whatever your agent decides to look up. `sources.json` and `state/` are in `.gitignore`. The server only listens on `127.0.0.1`: if you expose it (Tailscale, a proxy), protecting it is up to you.
 
-## Licencia
+## License
 
 MIT.
