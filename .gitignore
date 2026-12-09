@@ -1,0 +1,5 @@
+fuentes.json
+estado/
+web/
+__pycache__/
+.env
