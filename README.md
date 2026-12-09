@@ -1,4 +1,4 @@
-# 🗞️ Your Agent's Daily
+# 🗞️ Agents Newspaper
 
 **A daily newspaper written for your AI agent, not for you.**
 

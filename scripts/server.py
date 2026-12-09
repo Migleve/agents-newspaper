@@ -42,5 +42,5 @@ if __name__ == '__main__':
         assert not record({'vid': '../x', 'action': 'implement'}) and not record({'vid': 'a', 'action': 'rm'})
         os.remove(ACTIONS); print('ok'); sys.exit(0)
     port = int(os.environ.get('DIARIO_PORT', 8787))
-    print(f"Your Agent's Daily on http://127.0.0.1:{port}")
+    print(f"Agents Newspaper on http://127.0.0.1:{port}")
     ThreadingHTTPServer(('127.0.0.1', port), H).serve_forever()

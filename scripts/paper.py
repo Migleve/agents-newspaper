@@ -55,7 +55,7 @@ def index():
     for d in days[KEEP:]:
         os.remove(f'{WEB}/{d}.html')
     rows = ''.join(f'<a class="d" href="{d}.html"><b>{d}</b><span>edition</span></a>' for d in days[:KEEP])
-    open(f'{WEB}/index.html', 'w', encoding='utf-8').write(page("🗞️ Your Agent's Daily", rows or '<p>No editions yet.</p>'))
+    open(f'{WEB}/index.html', 'w', encoding='utf-8').write(page("🗞️ Agents Newspaper", rows or '<p>No editions yet.</p>'))
 
 
 def main():
@@ -65,7 +65,7 @@ def main():
     os.makedirs(WEB, exist_ok=True)
     if items:
         body = '<p>Clear-cut items are already done; you decide the rest with the buttons.</p>' + ''.join(map(card, items)) + JS
-        open(f'{WEB}/{today}.html', 'w', encoding='utf-8').write(page(f'🗞️ Daily — {today}', body))
+        open(f'{WEB}/{today}.html', 'w', encoding='utf-8').write(page(f'🗞️ Agents Newspaper — {today}', body))
         for c in items:
             c['published'] = today
         json.dump(cards, open(CARDS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
