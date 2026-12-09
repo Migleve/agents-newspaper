@@ -32,8 +32,8 @@ Requirements: Python 3.10+ and, for transcripts, [`yt-dlp`](https://github.com/y
 If YouTube returns 429 on subtitles, the card is written from the description and the transcript is retried another day.
 
 ```bash
-git clone https://github.com/Migleve/your-agents-daily
-cd your-agents-daily
+git clone https://github.com/Migleve/agents-newspaper
+cd agents-newspaper
 cp sources.example.json sources.json   # edit your channels
 python3 scripts/fetch.py               # new videos -> state/pending/
 # ... your agent writes state/cards.json following AGENT.md ...
